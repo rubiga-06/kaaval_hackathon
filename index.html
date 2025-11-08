@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraceFind - AI-Powered Missing Persons System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-search-location"></i>
+                <span>TraceFind</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#report">Report Missing</a></li>
+                <li><a href="#search">Search</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+               <li><a href="admin.html">ADMIN</a></li>
+               <li><a href="dashboard.html">DASHBOARD</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-register">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Bringing Loved Ones Home with AI</h1>
+            <p>Our advanced facial recognition system helps reunite missing persons with their families and identify unknown individuals.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Report Missing Person</button>
+                <button class="btn btn-secondary">Search Database</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-placeholder">
+                <i class="fas fa-user-shield"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Missing Section -->
+    <section class="report-missing" id="report">
+        <div class="container">
+            <h2>Report a Missing Person</h2>
+            <div class="report-form">
+                <div class="form-group">
+                    <label for="missingName">Full Name</label>
+                    <input type="text" id="missingName" placeholder="Enter full name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="Age">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="lastSeen">Last Seen Location</label>
+                    <input type="text" id="lastSeen" placeholder="Enter last seen location">
+                </div>
+                <div class="form-group">
+                    <label for="lastSeenDate">Date Last Seen</label>
+                    <input type="date" id="lastSeenDate">
+                </div>
+                <div class="form-group">
+                    <label for="description">Additional Information</label>
+                    <textarea id="description" placeholder="Provide any additional details about the missing person"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload Photos</label>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop photos here or click to browse</p>
+                        <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+                    </div>
+                    <div id="fileList" class="file-list"></div>
+                </div>
+                <button class="btn btn-primary">Submit Report</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>How It Works</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-camera"></i></div>
+                <h3>Upload Photo</h3>
+                <p>Upload a clear photo of the missing person or unidentified individual.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-brain"></i></div>
+                <h3>AI Analysis</h3>
+                <p>Our advanced AI analyzes facial features and cross-references databases.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-search"></i></div>
+                <h3>Quick Search</h3>
+                <p>Get instant results with potential matches from our extensive database.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon"><i class="fas fa-bell"></i></div>
+                <h3>Get Notified</h3>
+                <p>Receive alerts when there's a potential match or new information.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="search">
+        <div class="search-container">
+            <h2>Search Our Database</h2>
+            <div class="search-box">
+                <input type="text" placeholder="Enter name, location, or upload a photo...">
+                <button class="btn-search"><i class="fas fa-search"></i> Search</button>
+                <button class="btn-upload"><i class="fas fa-upload"></i> Upload Photo</button>
+            </div>
+            <div class="search-filters">
+                <select>
+                    <option value="">All Categories</option>
+                    <option value="missing">Missing Persons</option>
+                    <option value="found">Found Persons</option>
+                    <option value="unidentified">Unidentified</option>
+                </select>
+                <select>
+                    <option value="">All Locations</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="mumbai">Mumbai</option>
+                    <option value="bangalore">Bangalore</option>
+                </select>
+                <select>
+                    <option value="">Time Range</option>
+                    <option value="24h">Last 24 Hours</option>
+                    <option value="7d">Last 7 Days</option>
+                    <option value="30d">Last 30 Days</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Cases -->
+    <section class="recent-cases">
+        <h2>Recent Cases</h2>
+        <div class="cases-grid">
+            <!-- Case cards will be dynamically loaded here -->
+            <div class="case-card">
+                <div class="case-image">
+                    <img src="https://via.placeholder.com/200" alt="Missing Person">
+                    <span class="status missing">Missing</span>
+                </div>
+                <div class="case-details">
+                    <h3>Rahul Sharma</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Last seen in Mumbai</p>
+                    <p><i class="far fa-calendar"></i> Missing since: 15 Oct 2023</p>
+                    <button class="btn-view-details">View Details</button>
+                </div>
+            </div>
+            <!-- More case cards... -->
+        </div>
+    </section>
+
+    <!-- Report Section -->
+    <section class="report-section" id="report">
+        <div class="report-container">
+            <h2>Report a Missing Person</h2>
+            <form class="report-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter full name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="Age" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="lastSeen">Last Seen Location</label>
+                    <input type="text" id="lastSeen" placeholder="Enter last known location" required>
+                </div>
+                <div class="form-group">
+                    <label for="dateMissing">Date Missing</label>
+                    <input type="date" id="dateMissing" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="4" placeholder="Provide any additional details about the missing person..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="photo">Upload Photo</label>
+                    <div class="file-upload">
+                        <input type="file" id="photo" accept="image/*" required>
+                        <label for="photo"><i class="fas fa-cloud-upload-alt"></i> Choose a photo</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Submit Report</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TraceFind</h3>
+                <p>Using AI to reunite families and identify the missing.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#search">Search Database</a></li>
+                    <li><a href="#report">Report Missing</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> contact@tracefind.org</p>
+                <p><i class="fas fa-phone"></i> +91 12345 67890</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Tech Park, Bangalore, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 TraceFind. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in and their role
+        function checkAuthStatus() {
+            // In a real app, this would check the user's session or token
+            // For demo purposes, we'll use localStorage
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const isAdmin = localStorage.getItem('isAdmin') === 'true';
+            
+            // Get DOM elements
+            const authButtons = document.querySelector('.auth-buttons');
+            const dashboardLink = document.querySelector('.dashboard-link');
+            const adminLink = document.querySelector('.admin-link');
+            
+            // Update dashboard link visibility
+            if (dashboardLink) {
+                dashboardLink.style.display = isLoggedIn ? 'block' : 'none';
+            }
+            
+            // Update admin link visibility
+            if (adminLink) {
+                adminLink.style.display = (isLoggedIn && isAdmin) ? 'block' : 'none';
+            }
+            
+            // Update auth buttons based on login status
+            if (authButtons) {
+                if (isLoggedIn) {
+                    authButtons.innerHTML = `
+                        <a href="dashboard.html" class="btn btn-login">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                        <button class="btn btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    `;
+                } else {
+                    authButtons.innerHTML = `
+                        <a href="login.html" class="btn btn-login">Login</a>
+                        <a href="register.html" class="btn btn-register">Register</a>
+                    `;
+                }
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('isAdmin');
+            window.location.href = 'index.html';
+        }
+        
+        // Check auth status when page loads
+        document.addEventListener('DOMContentLoaded', checkAuthStatus);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // Adjust for fixed header
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active link
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Update active link on scroll
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY + 100; // Adjust for header height
+            
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigator Dashboard - TraceFind</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/search-match.css">
+</head>
+<body class="dashboard">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo">
+                    <i class="fas fa-search-location"></i>
+                    <span>TraceFind</span>
+                </a>
+                <button class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-section="dashboard">
+                        <a href="#dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li data-section="search">
+                        <a href="#search">
+                            <i class="fas fa-search"></i>
+                            <span>Search & Match</span>
+                            <span class="badge new-feature">New</span>
+                        </a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="#settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#help">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help & Support</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                    </div>
+                    <div class="user-info">
+                        <h4>Dr. Sarah Johnson</h4>
+                        <span class="role">Senior Investigator</span>
+                    </div>
+                    <button class="user-menu-toggle">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-nav">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search cases, persons, or locations...">
+                </div>
+                
+                <div class="top-nav-actions">
+                    <button class="btn-notification">
+                        <i class="far fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="btn-new-case">
+                        <i class="fas fa-plus"></i>
+                        <span>New Case</span>
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                        </div>
+                        <span class="user-name">Dr. Sarah J.</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-area">
+                <!-- Dashboard Overview -->
+                <section class="dashboard-overview" id="dashboard">
+                    <div class="section-header">
+                        <h2>Dashboard Overview</h2>
+                        <div class="date-filter">
+                            <button class="btn-date-filter active">Today</button>
+                            <button class="btn-date-filter">Week</button>
+                            <button class="btn-date-filter">Month</button>
+                            <button class="btn-date-filter">Year</button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #e3f2fd; color: #1976d2;">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>1,248</h3>
+                                <p>Total Cases</p>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> 12.5%
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #e8f5e9; color: #388e3c;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>856</h3>
+                                <p>Resolved Cases</p>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> 8.2%
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #fff3e0; color: #f57c00;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>392</h3>
+                                <p>Active Cases</p>
+                            </div>
+                            <div class="stat-trend down">
+                                <i class="fas fa-arrow-down"></i> 3.1%
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background-color: #f3e5f5; color: #8e24aa;">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>24</h3>
+                                <p>New Today</p>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> 5.7%
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Rows -->
+                    <div class="dashboard-row">
+                        <!-- Recent Activity -->
+                        <div class="dashboard-col">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Recent Activity</h3>
+                                    <div class="card-actions">
+                                        <button class="btn-icon" title="Refresh">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                        <button class="btn-icon" title="View All">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="activity-feed">
+                                        <li class="activity-item">
+                                            <div class="activity-icon" style="background-color: #e3f2fd; color: #1976d2;">
+                                                <i class="fas fa-user-plus"></i>
+                                            </div>
+                                            <div class="activity-details">
+                                                <p><strong>New case</strong> reported by John D.</p>
+                                                <span class="activity-time">10 minutes ago</span>
+                                            </div>
+                                        </li>
+                                        <li class="activity-item">
+                                            <div class="activity-icon" style="background-color: #e8f5e9; color: #388e3c;">
+                                                <i class="fas fa-check"></i>
+                                            </div>
+                                            <div class="activity-details">
+                                                <p>Case <strong>#MF-2023-0456</strong> resolved successfully</p>
+                                                <span class="activity-time">1 hour ago</span>
+                                            </div>
+                                        </li>
+                                        <li class="activity-item">
+                                            <div class="activity-icon" style="background-color: #fff3e0; color: #f57c00;">
+                                                <i class="fas fa-bell"></i>
+                                            </div>
+                                            <div class="activity-details">
+                                                <p><strong>Potential match</strong> found for case #MF-2023-0421</p>
+                                                <span class="activity-time">3 hours ago</span>
+                                            </div>
+                                        </li>
+                                        <li class="activity-item">
+                                            <div class="activity-icon" style="background-color: #f3e5f5; color: #8e24aa;">
+                                                <i class="fas fa-upload"></i>
+                                            </div>
+                                            <div class="activity-details">
+                                                <p>New <strong>evidence</strong> uploaded to case #MF-2023-0438</p>
+                                                <span class="activity-time">5 hours ago</span>
+                                            </div>
+                                        </li>
+                                        <li class="activity-item">
+                                            <div class="activity-icon" style="background-color: #e8eaf6; color: #3949ab;">
+                                                <i class="fas fa-comment-alt"></i>
+                                            </div>
+                                            <div class="activity-details">
+                                                <p><strong>New message</strong> from Detective Rodriguez</p>
+                                                <span class="activity-time">Yesterday</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="#" class="btn-text">View All Activity <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Case Status -->
+                        <div class="dashboard-col">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Case Status</h3>
+                                    <div class="card-actions">
+                                        <button class="btn-icon" title="Refresh">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                        <button class="btn-icon" title="View Report">
+                                            <i class="fas fa-file-export"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="case-stats">
+                                        <div class="case-stat">
+                                            <div class="stat-details">
+                                                <span class="stat-label">Active Cases</span>
+                                                <span class="stat-value">392 (31.4%)</span>
+                                            </div>
+                                            <div class="stat-progress">
+                                                <div class="progress-bar" style="width: 31.4%; background-color: #2196f3;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="case-stat">
+                                            <div class="stat-details">
+                                                <span class="stat-label">Under Investigation</span>
+                                                <span class="stat-value">278 (22.3%)</span>
+                                            </div>
+                                            <div class="stat-progress">
+                                                <div class="progress-bar" style="width: 22.3%; background-color: #ff9800;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="case-stat">
+                                            <div class="stat-details">
+                                                <span class="stat-label">Pending Review</span>
+                                                <span class="stat-value">114 (9.1%)</span>
+                                            </div>
+                                            <div class="stat-progress">
+                                                <div class="progress-bar" style="width: 9.1%; background-color: #9c27b0;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="case-stat">
+                                            <div class="stat-details">
+                                                <span class="stat-label">Resolved</span>
+                                                <span class="stat-value">856 (68.6%)</span>
+                                            </div>
+                                            <div class="stat-progress">
+                                                <div class="progress-bar" style="width: 68.6%; background-color: #4caf50;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="case-chart">
+                                        <!-- Chart will be rendered by JavaScript -->
+                                        <div style="display: flex; justify-content: center; align-items: center; height: 100%; color: #9e9e9e; font-size: 0.9rem;">
+                                            <i class="fas fa-chart-bar" style="margin-right: 8px;"></i>
+                                            Case Status Chart (Integration with chart.js)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Cases -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Cases</h3>
+                            <div class="card-actions">
+                                <button class="btn-icon" title="Filter">
+                                    <i class="fas fa-filter"></i>
+                                </button>
+                                <button class="btn-icon" title="Export">
+                                    <i class="fas fa-file-export"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Case ID</th>
+                                            <th>Missing Person</th>
+                                            <th>Last Seen</th>
+                                            <th>Status</th>
+                                            <th>Assigned To</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#MF-2023-0456</td>
+                                            <td>
+                                                <div class="user-info">
+                                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emma Wilson">
+                                                    <div>
+                                                        <div>Emma Wilson</div>
+                                                        <small class="text-muted">Age: 24</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Nov 5, 2023</td>
+                                            <td><span class="badge badge-success">Resolved</span></td>
+                                            <td>Dr. Sarah Johnson</td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button class="btn-icon" title="View">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="btn-icon" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#MF-2023-0455</td>
+                                            <td>
+                                                <div class="user-info">
+                                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                                                    <div>
+                                                        <div>Michael Chen</div>
+                                                        <small class="text-muted">Age: 35</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Nov 3, 2023</td>
+                                            <td><span class="badge badge-warning">Under Investigation</span></td>
+                                            <td>Dr. Robert Taylor</td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button class="btn-icon" title="View">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="btn-icon" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#MF-2023-0454</td>
+                                            <td>
+                                                <div class="user-info">
+                                                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sophia Martinez">
+                                                    <div>
+                                                        <div>Sophia Martinez</div>
+                                                        <small class="text-muted">Age: 17</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Nov 1, 2023</td>
+                                            <td><span class="badge badge-danger">Critical</span></td>
+                                            <td>Dr. Sarah Johnson</td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button class="btn-icon" title="View">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="btn-icon" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#MF-2023-0453</td>
+                                            <td>
+                                                <div class="user-info">
+                                                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="David Kim">
+                                                    <div>
+                                                        <div>David Kim</div>
+                                                        <small class="text-muted">Age: 42</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Oct 29, 2023</td>
+                                            <td><span class="badge badge-info">Pending Review</span></td>
+                                            <td>Dr. Lisa Wong</td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button class="btn-icon" title="View">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="btn-icon" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#MF-2023-0452</td>
+                                            <td>
+                                                <div class="user-info">
+                                                    <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Jennifer Lee">
+                                                    <div>
+                                                        <div>Jennifer Lee</div>
+                                                        <small class="text-muted">Age: 29</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Oct 27, 2023</td>
+                                            <td><span class="badge badge-success">Resolved</span></td>
+                                            <td>Dr. Robert Taylor</td>
+                                            <td>
+                                                <div class="table-actions">
+                                                    <button class="btn-icon" title="View">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="btn-icon" title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="table-pagination">
+                                <div>Showing 1 to 5 of 1248 entries</div>
+                                <div class="pagination-controls">
+                                    <button class="btn-icon" disabled>
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <div class="page-numbers">
+                                        <span class="active">1</span>
+                                        <span>2</span>
+                                        <span>3</span>
+                                        <span>4</span>
+                                        <span>5</span>
+                                        <span>...</span>
+                                        <span>250</span>
+                                    </div>
+                                    <button class="btn-icon">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== SEARCH & MATCH ========== -->
+                <section class="dashboard-section search-match-section" id="search" style="display: none;">
+                    <div class="section-header">
+                        <div class="header-content">
+                            <h2><i class="fas fa-search"></i> Search & Match</h2>
+                            <p>Find missing persons using advanced facial recognition and search capabilities</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="newSearchBtn">
+                                <i class="fas fa-plus"></i> New Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Tabs -->
+                    <div class="search-tabs">
+                        <button class="tab-btn active" data-tab="image-search">
+                            <i class="fas fa-camera"></i> Image Search
+                        </button>
+                        <button class="tab-btn" data-tab="text-search">
+                            <i class="fas fa-keyboard"></i> Text Search
+                        </button>
+                        <div class="tab-indicator"></div>
+                    </div>
+
+                    <!-- Search Content -->
+                    <div class="search-content">
+                        <!-- Image Search Tab -->
+                        <div class="tab-pane active" id="image-search">
+                            <div class="search-container">
+                                <!-- Left Panel - Upload & Options -->
+                                <div class="search-sidebar">
+                                    <div class="upload-card">
+                                        <div class="upload-area" id="dropZone">
+                                            <div class="upload-icon">
+                                                <i class="fas fa-cloud-upload-alt"></i>
+                                            </div>
+                                            <h3>Upload Reference Image</h3>
+                                            <p>Drag & drop an image or <span>browse files</span></p>
+                                            <small>Supports JPG, PNG up to 10MB</small>
+                                            <input type="file" id="fileInput" accept="image/*" hidden>
+                                        </div>
+                                        <div class="upload-preview" id="imagePreview" style="display: none;">
+                                            <div class="preview-container">
+                                                <div class="preview-overlay">
+                                                    <button class="btn-zoom" id="zoomIn"><i class="fas fa-search-plus"></i></button>
+                                                    <button class="btn-zoom" id="zoomOut"><i class="fas fa-search-minus"></i></button>
+                                                </div>
+                                                <img id="previewImage" src="#" alt="Preview">
+                                                <div class="face-marker" style="display: none;"></div>
+                                            </div>
+                                            <div class="preview-actions">
+                                                <button class="btn btn-outline" id="changeImage">
+                                                    <i class="fas fa-sync"></i> Change
+                                                </button>
+                                                <button class="btn btn-primary" id="searchImage">
+                                                    <i class="fas fa-search"></i> Search Matches
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="search-options">
+                                        <div class="options-header">
+                                            <h4><i class="fas fa-sliders-h"></i> Search Options</h4>
+                                            <button class="btn-icon" id="resetOptions">
+                                                <i class="fas fa-redo"></i>
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">Search Type</label>
+                                            <div class="btn-group">
+                                                <button class="btn-option active" data-value="face">
+                                                    <i class="fas fa-user"></i> Face
+                                                </button>
+                                                <button class="btn-option" data-value="body">
+                                                    <i class="fas fa-user-friends"></i> Full Body
+                                                </button>
+                                                <button class="btn-option" data-value="feature">
+                                                    <i class="fas fa-search-plus"></i> Features
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <div class="d-flex justify-between align-center">
+                                                <label class="form-label">Match Confidence</label>
+                                                <span class="confidence-value">80%</span>
+                                            </div>
+                                            <input type="range" class="form-range" min="50" max="100" value="80" step="5" id="confidenceRange">
+                                            <div class="d-flex justify-between">
+                                                <small>More Results</small>
+                                                <small>Better Matches</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Date Range</label>
+                                            <div class="date-range-inputs">
+                                                <div class="date-input">
+                                                    <label>From</label>
+                                                    <div class="input-with-icon">
+                                                        <i class="far fa-calendar"></i>
+                                                        <input type="date" class="form-control" id="startDate">
+                                                    </div>
+                                                </div>
+                                                <div class="date-input">
+                                                    <label>To</label>
+                                                    <div class="input-with-icon">
+                                                        <i class="far fa-calendar"></i>
+                                                        <input type="date" class="form-control" id="endDate">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Location</label>
+                                            <div class="input-with-icon">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                <input type="text" class="form-control" placeholder="Search by location...">
+                                            </div>
+                                        </div>
+
+                                        <button class="btn btn-primary btn-block" id="applyFilters">
+                                            <i class="fas fa-filter"></i> Apply Filters
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Right Panel - Results -->
+                                <div class="search-results">
+                                    <div class="results-header">
+                                        <h3>Potential Matches <span class="badge" id="resultsCount">0</span></h3>
+                                        <div class="results-controls">
+                                            <div class="sort-by">
+                                                <label>Sort by:</label>
+                                                <select class="form-control">
+                                                    <option value="relevance">Relevance</option>
+                                                    <option value="date">Date</option>
+                                                    <option value="confidence">Confidence</option>
+                                                    <option value="age">Age</option>
+                                                </select>
+                                            </div>
+                                            <div class="view-options">
+                                                <button class="btn-icon active" data-view="grid" title="Grid View">
+                                                    <i class="fas fa-th-large"></i>
+                                                </button>
+                                                <button class="btn-icon" data-view="list" title="List View">
+                                                    <i class="fas fa-list"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="no-results" id="noResults">
+                                        <div class="no-results-content">
+                                            <div class="no-results-icon">
+                                                <i class="fas fa-search"></i>
+                                            </div>
+                                            <h4>No Search Results</h4>
+                                            <p>Upload an image and click "Search Matches" to find potential matches in our database.</p>
+                                            <button class="btn btn-outline" id="trySampleImage">
+                                                <i class="fas fa-magic"></i> Try with a sample image
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="results-grid" id="resultsGrid">
+                                        <!-- Results will be populated here via JavaScript -->
+                                    </div>
+
+                                    <div class="results-list" id="resultsList" style="display: none;">
+                                        <!-- List view results will be populated here -->
+                                    </div>
+
+                                    <div class="pagination" style="display: none;">
+                                        <button class="btn btn-outline" disabled>
+                                            <i class="fas fa-chevron-left"></i> Previous
+                                        </button>
+                                        <div class="page-info">Page <span>1</span> of <span>1</span></div>
+                                        <button class="btn btn-outline" disabled>
+                                            Next <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Text Search Tab -->
+                        <div class="tab-pane" id="text-search">
+                            <div class="text-search-container">
+                                <!-- Search Bar -->
+                                <div class="search-bar-large">
+                                    <div class="search-input-container">
+                                        <i class="fas fa-search search-icon"></i>
+                                        <input type="text" class="search-input" placeholder="Search by name, location, or other details...">
+                                        <button class="btn btn-primary search-btn">
+                                            <i class="fas fa-search"></i> Search
+                                        </button>
+                                    </div>
+                                    <button class="btn btn-link" id="showAdvancedFilters">
+                                        <i class="fas fa-sliders-h"></i> Advanced Filters
+                                    </button>
+                                </div>
+
+                                <!-- Advanced Filters (Collapsible) -->
+                                <div class="advanced-filters" id="advancedFilters" style="display: none;">
+                                    <div class="filters-grid">
+                                        <div class="form-group">
+                                            <label class="form-label">Name</label>
+                                            <input type="text" class="form-control" placeholder="Full name or alias">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">Age Range</label>
+                                            <div class="range-inputs">
+                                                <div class="input-with-icon">
+                                                    <i class="fas fa-child"></i>
+                                                    <input type="number" class="form-control" placeholder="Min" min="0" max="120">
+                                                </div>
+                                                <span class="range-separator">to</span>
+                                                <div class="input-with-icon">
+                                                    <i class="fas fa-user"></i>
+                                                    <input type="number" class="form-control" placeholder="Max" min="0" max="120">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Gender</label>
+                                            <div class="btn-group">
+                                                <button class="btn-option active" data-value="">All</button>
+                                                <button class="btn-option" data-value="male">Male</button>
+                                                <button class="btn-option" data-value="female">Female</button>
+                                                <button class="btn-option" data-value="other">Other</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Last Seen Location</label>
+                                            <div class="input-with-icon">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                <input type="text" class="form-control" placeholder="City, State, or Address">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Date Last Seen</label>
+                                            <div class="date-range-inputs">
+                                                <div class="date-input">
+                                                    <label>From</label>
+                                                    <div class="input-with-icon">
+                                                        <i class="far fa-calendar"></i>
+                                                        <input type="date" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="date-input">
+                                                    <label>To</label>
+                                                    <div class="input-with-icon">
+                                                        <i class="far fa-calendar"></i>
+                                                        <input type="date" class="form-control">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Status</label>
+                                            <div class="status-tags">
+                                                <span class="status-tag active">All</span>
+                                                <span class="status-tag">Missing</span>
+                                                <span class="status-tag">Found</span>
+                                                <span class="status-tag">Unidentified</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Physical Characteristics</label>
+                                            <div class="characteristics-grid">
+                                                <div class="characteristic">
+                                                    <label>Height (cm)</label>
+                                                    <input type="text" class="form-control" placeholder="Min">
+                                                    <span>to</span>
+                                                    <input type="text" class="form-control" placeholder="Max">
+                                                </div>
+                                                <div class="characteristic">
+                                                    <label>Weight (kg)</label>
+                                                    <input type="text" class="form-control" placeholder="Min">
+                                                    <span>to</span>
+                                                    <input type="text" class="form-control" placeholder="Max">
+                                                </div>
+                                                <div class="characteristic">
+                                                    <label>Eye Color</label>
+                                                    <select class="form-control">
+                                                        <option>Any</option>
+                                                        <option>Brown</option>
+                                                        <option>Blue</option>
+                                                        <option>Green</option>
+                                                        <option>Hazel</option>
+                                                        <option>Gray</option>
+                                                    </select>
+                                                </div>
+                                                <div class="characteristic">
+                                                    <label>Hair Color</label>
+                                                    <select class="form-control">
+                                                        <option>Any</option>
+                                                        <option>Black</option>
+                                                        <option>Brown</option>
+                                                        <option>Blonde</option>
+                                                        <option>Red</option>
+                                                        <option>Gray/White</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="filter-actions">
+                                        <button class="btn btn-outline" id="resetFilters">
+                                            <i class="fas fa-undo"></i> Reset All
+                                        </button>
+                                        <button class="btn btn-primary" id="applyTextSearch">
+                                            <i class="fas fa-search"></i> Apply Filters
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Search Results -->
+                                <div class="text-search-results">
+                                    <div class="results-header">
+                                        <h3>Search Results <span class="badge">0</span></h3>
+                                        <div class="results-sort">
+                                            <label>Sort by:</label>
+                                            <select class="form-control">
+                                                <option value="relevance">Relevance</option>
+                                                <option value="date">Date Reported</option>
+                                                <option value="name">Name (A-Z)</option>
+                                                <option value="location">Location</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="no-results">
+                                        <div class="no-results-content">
+                                            <i class="fas fa-search"></i>
+                                            <h4>No search results</h4>
+                                            <p>Enter your search criteria and click "Search" to find matching cases.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="results-list" id="textResultsList">
+                                        <!-- Text search results will be populated here -->
+                                    </div>
+
+                                    <div class="pagination">
+                                        <button class="btn btn-outline" disabled>
+                                            <i class="fas fa-chevron-left"></i> Previous
+                                        </button>
+                                        <div class="page-info">Page <span>1</span> of <span>1</span></div>
+                                        <button class="btn btn-outline" disabled>
+                                            Next <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="search-match" id="search" style="display: none;">
+                    <div class="section-header">
+                        <h2>Search & Match</h2>
+                        <div class="search-tabs">
+                            <button class="btn-tab active" data-tab="image-search">Image Search</button>
+                            <button class="btn-tab" data-tab="text-search">Text Search</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Search Tab -->
+                    <div class="tab-content active" id="image-search">
+                        <div class="search-container">
+                            <div class="file-upload-container">
+                                <div class="file-upload-box">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <h3>Upload Reference Image</h3>
+                                <p>Drag & drop an image here or <span>browse</span></p>
+                                <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                                <button class="btn btn-primary">Select Image</button>
+                            </div>
+                            
+                            <div class="search-filters">
+                                <h4>Search Filters</h4>
+                                <div class="form-group">
+                                    <label>Date Range</label>
+                                    <div class="date-range-picker">
+                                        <input type="date" class="form-control">
+                                        <span>to</span>
+                                        <input type="date" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" class="form-control" placeholder="Enter location">
+                                </div>
+                                <div class="form-group">
+                                    <label>Age Range</label>
+                                    <div class="range-slider">
+                                        <input type="range" min="1" max="100" value="25" class="slider">
+                                        <div class="range-values">
+                                            <span>1</span>
+                                            <span>100</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-block">Search Database</button>
+                            </div>
+                        </div>
+                        
+                        <div class="results-panel">
+                            <div class="results-header">
+                                <h3>Matching Results (24)</h3>
+                                <div class="results-sort">
+                                    <span>Sort by:</span>
+                                    <select class="form-control">
+                                        <option>Relevance</option>
+                                        <option>Most Recent</option>
+                                        <option>Highest Match %</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="match-results">
+                                <!-- Match result items would be dynamically generated here -->
+                                <div class="no-results">
+                                    <i class="fas fa-search"></i>
+                                    <h4>No search performed yet</h4>
+                                    <p>Upload a reference image and click search to find potential matches.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== CASE MANAGEMENT ========== -->
+                <section class="dashboard-section" id="cases" style="display: none;">
+                    <div class="section-header">
+                        <div class="header-content">
+                            <h2><i class="fas fa-folder"></i> Case Management</h2>
+                            <p>Manage and track all investigation cases</p>
+                        </div>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search cases...">
+                                <button class="btn-icon">
+                                    <i class="fas fa-filter"></i>
+                                </button>
+                            </div>
+                            <button class="btn btn-primary" id="newCaseBtn">
+                                <i class="fas fa-plus"></i> New Case
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="case-management-container">
+                        <!-- Case Filters -->
+                        <div class="case-filters">
+                            <div class="filter-group">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <!-- Case details will be loaded here -->
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-outline" data-dismiss="modal">Close</button>
+                                <button class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-filters">
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select class="form-control">
+                                <option>All Status</option>
+                                <option>Active</option>
+                                <option>Under Investigation</option>
+                                <option>Pending Review</option>
+                                <option>Resolved</option>
+                                <option>Closed</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Assigned To</label>
+                            <select class="form-control">
+                                <option>All Investigators</option>
+                                <option>Dr. Sarah Johnson</option>
+                                <option>Dr. Robert Taylor</option>
+                                <option>Dr. Lisa Wong</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Date Range</label>
+                            <div class="date-range-picker">
+                                <input type="date" class="form-control">
+                                <span>to</span>
+                                <input type="date" class="form-control">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Apply Filters</button>
+                    </div>
+
+                    <!-- Case list would be dynamically generated here -->
+                    <div class="no-cases">
+                        <i class="fas fa-folder-open"></i>
+                        <h4>No cases found</h4>
+                        <p>Try adjusting your filters or create a new case to get started.</p>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create New Case
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/search-match.js"></script>
+</body>
+</html>

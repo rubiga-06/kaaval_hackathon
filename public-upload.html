@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Missing Person - TraceFind</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-search-location"></i>
+                <span>TraceFind</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" class="active">Report Missing</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-register">Register</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="upload-container">
+        <div class="upload-header">
+            <h1>Report a Missing Person</h1>
+            <p>Fill in the details below to help us find your loved one. All information will be kept confidential.</p>
+        </div>
+
+        <div class="upload-steps">
+            <div class="step active" data-step="1">
+                <span class="step-number">1</span>
+                <span class="step-text">Basic Information</span>
+            </div>
+            <div class="step" data-step="2">
+                <span class="step-number">2</span>
+                <span class="step-text">Appearance</span>
+            </div>
+            <div class="step" data-step="3">
+                <span class="step-number">3</span>
+                <span class="step-text">Contact Details</span>
+            </div>
+            <div class="step" data-step="4">
+                <span class="step-number">4</span>
+                <span class="step-text">Review & Submit</span>
+            </div>
+        </div>
+
+        <form id="missingPersonForm" class="upload-form">
+            <!-- Step 1: Basic Information -->
+            <div class="form-step active" data-step="1">
+                <h2>Basic Information</h2>
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age <span class="required">*</span></label>
+                        <input type="number" id="age" name="age" min="0" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender <span class="required">*</span></label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateMissing">Date Missing <span class="required">*</span></label>
+                    <input type="date" id="dateMissing" name="dateMissing" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastSeen">Last Seen Location <span class="required">*</span></label>
+                    <input type="text" id="lastSeen" name="lastSeen" placeholder="City, State, Country" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Additional Details</label>
+                    <textarea id="description" name="description" rows="4" placeholder="Provide any additional details about the missing person..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-next" data-next="2">Next: Appearance <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 2: Appearance -->
+            <div class="form-step" data-step="2">
+                <h2>Appearance Details</h2>
+                
+                <div class="upload-photo-section">
+                    <div class="photo-upload">
+                        <div class="photo-preview" id="photoPreview">
+                            <i class="fas fa-user-circle"></i>
+                            <span>No photo selected</span>
+                        </div>
+                        <input type="file" id="personPhoto" name="personPhoto" accept="image/*" required>
+                        <label for="personPhoto" class="btn-upload-photo">
+                            <i class="fas fa-camera"></i> Upload Photo
+                        </label>
+                        <p class="upload-note">Clear, front-facing photos work best. Max 5MB.</p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" name="height" min="30" max="250" placeholder="e.g., 170">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" min="5" max="300" placeholder="e.g., 70">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Hair Color</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="hairColor" value="black" checked>
+                            <span class="radio-custom"></span>
+                            Black
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hairColor" value="brown">
+                            <span class="radio-custom"></span>
+                            Brown
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hairColor" value="blonde">
+                            <span class="radio-custom"></span>
+                            Blonde
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hairColor" value="red">
+                            <span class="radio-custom"></span>
+                            Red
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hairColor" value="gray">
+                            <span class="radio-custom"></span>
+                            Gray
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="hairColor" value="other">
+                            <span class="radio-custom"></span>
+                            Other
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Eye Color</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="eyeColor" value="brown" checked>
+                            <span class="radio-custom"></span>
+                            Brown
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="eyeColor" value="blue">
+                            <span class="radio-custom"></span>
+                            Blue
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="eyeColor" value="green">
+                            <span class="radio-custom"></span>
+                            Green
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="eyeColor" value="hazel">
+                            <span class="radio-custom"></span>
+                            Hazel
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="eyeColor" value="other">
+                            <span class="radio-custom"></span>
+                            Other
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="distinctiveFeatures">Distinctive Features</label>
+                    <textarea id="distinctiveFeatures" name="distinctiveFeatures" rows="3" placeholder="Scars, tattoos, birthmarks, etc."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-back" data-prev="1"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button type="button" class="btn btn-next" data-next="3">Next: Contact Details <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Contact Details -->
+            <div class="form-step" data-step="3">
+                <h2>Your Contact Information</h2>
+                
+                <div class="form-group">
+                    <label for="reporterName">Your Full Name <span class="required">*</span></label>
+                    <input type="text" id="reporterName" name="reporterName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reporterEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="reporterEmail" name="reporterEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reporterPhone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="reporterPhone" name="reporterPhone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="relationship">Relationship to Missing Person <span class="required">*</span></label>
+                    <select id="relationship" name="relationship" required>
+                        <option value="">Select Relationship</option>
+                        <option value="parent">Parent</option>
+                        <option value="sibling">Sibling</option>
+                        <option value="child">Child</option>
+                        <option value="spouse">Spouse/Partner</option>
+                        <option value="relative">Other Relative</option>
+                        <option value="friend">Friend</option>
+                        <option value="colleague">Colleague</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalContacts">Additional Contacts (optional)</label>
+                    <textarea id="additionalContacts" name="additionalContacts" rows="3" placeholder="Name and contact information of other people who can be reached about this case"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-back" data-prev="2"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button type="button" class="btn btn-next" data-next="4">Next: Review & Submit <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 4: Review & Submit -->
+            <div class="form-step" data-step="4">
+                <h2>Review Your Information</h2>
+                
+                <div class="review-section">
+                    <div class="review-header">
+                        <h3>Missing Person Details</h3>
+                        <button type="button" class="btn-edit" data-edit-step="1">Edit</button>
+                    </div>
+                    <div class="review-content" id="reviewBasicInfo">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-header">
+                        <h3>Appearance Details</h3>
+                        <button type="button" class="btn-edit" data-edit-step="2">Edit</button>
+                    </div>
+                    <div class="review-content" id="reviewAppearance">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <div class="review-header">
+                        <h3>Your Contact Information</h3>
+                        <button type="button" class="btn-edit" data-edit-step="3">Edit</button>
+                    </div>
+                    <div class="review-content" id="reviewContact">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="form-group terms-confirmation">
+                    <input type="checkbox" id="termsAgreement" name="termsAgreement" required>
+                    <label for="termsAgreement">I confirm that the information provided is accurate to the best of my knowledge. I understand that this information will be used to help locate the missing person and may be shared with law enforcement and other relevant parties.</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-back" data-prev="3"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button type="submit" class="btn btn-submit">Submit Report <i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Success Modal -->
+        <div class="modal" id="successModal">
+            <div class="modal-content">
+                <div class="modal-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Report Submitted Successfully!</h2>
+                <p>Your missing person report has been received. We'll review the information and contact you if we need any additional details.</p>
+                <p>A confirmation email has been sent to your registered email address.</p>
+                <div class="modal-actions">
+                    <a href="index.html" class="btn btn-primary">Back to Home</a>
+                    <a href="search.html" class="btn btn-secondary">Search Database</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TraceFind</h3>
+                <p>Using AI to reunite families and identify the missing.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search Database</a></li>
+                    <li><a href="#">Report Missing</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> contact@tracefind.org</p>
+                <p><i class="fas fa-phone"></i> +91 12345 67890</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Tech Park, Bangalore, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 TraceFind. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>
